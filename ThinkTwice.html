@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <title>ThinkTwice</title>
+  <meta name="claude:search" content="An anti-fraud app for secondary and university students. Students check a message for scam warning signs, practise with Safe or Scam questions and get next steps after being scammed. Also called a scam checker.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <!-- Header & Light / Dark Theme Switcher -->
+    <header class="topbar">
+      <div class="brand">
+        <h1>🛡️ ThinkTwice</h1>
+        <p>Help before the scam, and support after it.</p>
+      </div>
+      <div class="theme-group" id="themeSwitch" role="group" aria-label="Color theme">
+        <button type="button" class="theme-btn" data-theme-val="light" aria-pressed="false">Light</button>
+        <button type="button" class="theme-btn" data-theme-val="dark" aria-pressed="false">Dark</button>
+      </div>
+    </header>
+
+    <!-- Secondary School vs University Switcher -->
+    <div class="segment-wrap" id="sides" role="group" aria-label="Select student level">
+      <button type="button" class="segment-btn" data-s="sec" aria-pressed="true">Secondary school</button>
+      <button type="button" class="segment-btn" data-s="uni" aria-pressed="false">University</button>
+    </div>
+
+    <!-- Main Navigation Tabs -->
+    <nav class="nav-tabs" id="tabs" aria-label="Main sections">
+      <button type="button" class="tab-btn" data-t="check" aria-pressed="true">Check</button>
+      <button type="button" class="tab-btn" data-t="quiz" aria-pressed="false">Practise</button>
+      <button type="button" class="tab-btn sos" data-t="help" aria-pressed="false">I’ve been scammed</button>
+    </nav>
+
+    <!-- TAB 1: CHECK A MESSAGE -->
+    <section id="check">
+      <h2>Check a message</h2>
+      <p class="subtext" id="checkSub">Paste a suspicious message to scan for common scam warning signs.</p>
+
+      <span class="chips-label">Try an example message:</span>
+      <div class="chips" id="sampleChips"></div>
+
+      <textarea id="text" rows="5" aria-label="Message to check" placeholder="Paste the message here. Remove names, PINs and account details."></textarea>
+
+      <div class="action-row">
+        <button type="button" class="btn-primary" id="run">Check it</button>
+        <button type="button" class="btn-secondary" id="clearBtn">Clear</button>
+      </div>
+
+      <div id="result" aria-live="polite"></div>
+    </section>
+
+    <!-- TAB 2: PRACTISE (SAFE OR SCAM?) -->
+    <section id="quiz" hidden>
+      <h2>Safe or Scam?</h2>
+      <p class="subtext">Read each message or situation and decide whether it is Safe or a Scam.</p>
+
+      <div class="pilot-bar" role="group" aria-label="Pilot test round">
+        <span class="pilot-label">Pilot round:</span>
+        <div class="pilot-pills" id="roundSwitch">
+          <button type="button" class="pilot-pill" data-r="before" aria-pressed="true">Before (Pre-test)</button>
+          <button type="button" class="pilot-pill" data-r="after" aria-pressed="false">After (Post-test)</button>
+        </div>
+      </div>
+
+      <div class="quiz-meta">
+        <span id="qProgress">Question 1 of 6</span>
+        <span id="qScore">Score: 0 / 6</span>
+      </div>
+      <div class="meter-track" aria-hidden="true">
+        <div class="meter-fill" id="qBar" style="width: 16.6%;"></div>
+      </div>
+
+      <div class="card" id="q" style="font-size: 1.04rem; font-weight: 600;"></div>
+
+      <div class="quiz-actions">
+        <button type="button" class="btn-secondary btn-safe-choice" id="safe">Safe</button>
+        <button type="button" class="btn-secondary btn-scam-choice" id="scam">Scam</button>
+      </div>
+
+      <div id="why" aria-live="polite"></div>
+      <button type="button" class="btn-primary" id="next" hidden>Next</button>
+    </section>
+
+    <!-- TAB 3: I'VE BEEN SCAMMED -->
+    <section id="help" hidden>
+      <h2>This is not the end. You are not alone.</h2>
+
+      <div class="card high">
+        <span class="badge high">Immediate Support</span>
+        <p style="margin: 4px 0 0;">
+          Scammers work hard to deceive people. Losing money does not reduce your worth.
+          If you feel overwhelmed, cannot go on, or may hurt yourself, <b>call 112 now</b> and stay with someone you trust.
+        </p>
+        <a href="tel:112" class="btn-sos">Call 112 now</a>
+      </div>
+
+      <h3>What to do next (tap to check off)</h3>
+      <div id="steps"></div>
+
+      <h3>Write your report</h3>
+      <p class="subtext">Prepare a clear summary for a parent, school authority, bank, or law enforcement.</p>
+
+      <div class="field-group">
+        <label for="when">Date it happened</label>
+        <input id="when" placeholder="Date it happened">
+      </div>
+
+      <div class="field-group">
+        <label for="lost">Amount lost</label>
+        <input id="lost" placeholder="Amount lost (do not enter PINs)">
+      </div>
+
+      <div class="field-group">
+        <label for="what">What happened?</label>
+        <textarea id="what" rows="3" placeholder="What happened?"></textarea>
+      </div>
+
+      <button type="button" class="btn-primary" id="make">Make my report</button>
+
+      <div id="reportWrap" hidden style="margin-top: 12px;">
+        <textarea id="report" rows="8" aria-label="Your report" readonly></textarea>
+        <div class="row" style="margin-top: 8px;">
+          <button type="button" class="btn-secondary" id="copyReport">Copy report</button>
+          <button type="button" class="btn-secondary" id="downloadReport">Download .txt</button>
+          <button type="button" class="btn-secondary" id="clearReport">Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Nothing you type is saved or sent. ThinkTwice checks for warning signs only and never declares a message safe.
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
